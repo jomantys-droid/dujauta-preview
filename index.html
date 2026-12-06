@@ -49,7 +49,8 @@ section.block{padding:120px 0;border-top:1px solid var(--line)}
 .card.on{opacity:1;transform:none}
 .card h3{font-size:26px;margin-top:18px}.card p{color:var(--mute);margin-top:10px}
 .card .n{font-size:13px;color:var(--red2);font-weight:800;letter-spacing:.15em}
-.big{font-size:clamp(40px,6.4vw,84px)}
+.big{font-size:clamp(32px,6.4vw,84px);overflow-wrap:break-word;hyphens:auto}
+body{overflow-x:clip}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;counter-reset:s}
 .step{border-top:2px solid var(--red);padding-top:22px;opacity:0;transform:translateY(30px);transition:all .9s cubic-bezier(.2,.7,.2,1)}
 .step.on{opacity:1;transform:none}
