@@ -24,7 +24,7 @@ header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:spa
 .logo i{width:12px;height:18px;border-radius:6px 6px 5px 5px;background:radial-gradient(circle at 50% 75%,#fff 0 2px,var(--flame) 3px 5px,transparent 6px),var(--red);display:block}
 header .tel{font-weight:700;font-size:15px}
 /* scroll scene */
-#scene{position:relative;height:520vh}
+#scene{position:relative;height:420vh}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .glow{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 60%,rgba(200,38,31,.18),transparent 70%);pointer-events:none}
@@ -245,7 +245,7 @@ function frame(t, dt) {
   shadow.scale.set(lerp(0.9, spread * 2.6, b), lerp(0.5, 0.7, b), 1); shadow.position.set(lerp(cyl[0].position.x, 0, b), 0.001, 0);
   // camera: close on the hero, then pull back for the lineup
   const dist = lerp(lerp(narrow ? 12.5 : 8.6, narrow ? 11.5 : 8.0, a), narrow ? 17.5 : 13.5, b);
-  const lookY = lerp(narrow ? 2.6 : 1.5, narrow ? 2.4 : 1.95, b);
+  const lookY = lerp(narrow ? 2.25 : 1.5, narrow ? 2.0 : 1.95, b);
   camera.position.set(0, lerp(2.0, 1.6, a) + lerp(0, 0.6, b), dist);
   camera.lookAt(0, lookY, 0);
   renderer.render(scene, camera);
@@ -253,8 +253,8 @@ function frame(t, dt) {
   // text panes
   const show = (el, o, y) => { el.style.opacity = o; el.style.transform = `translateY(${y}px)`; };
   show(panes[0], 1 - seg(0.05, 0.14), -40 * seg(0.05, 0.14));
-  const o2 = seg(0.16, 0.21) * (1 - seg(0.27, 0.32)); show(panes[1], o2, 30 * (1 - seg(0.16, 0.21)));
-  const o3 = seg(0.5, 0.58); show(panes[2], o3, 30 * (1 - o3));
+  const o2 = seg(0.16, 0.21) * (1 - seg(0.40, 0.46)); show(panes[1], o2, 30 * (1 - seg(0.16, 0.21)));
+  const o3 = seg(0.48, 0.56); show(panes[2], o3, 30 * (1 - o3));
   hint.style.opacity = 1 - seg(0.0, 0.04);
   tags.forEach((el, i) => {
     const o = seg(0.56 + i * 0.03, 0.64 + i * 0.03);
